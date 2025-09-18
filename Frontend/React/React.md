@@ -1,16 +1,18 @@
-The Virtual DOM (VDOM) is a programming concept where a virtual, lightweight copy of a webpage's structure is kept in memory and synced with the "real" DOM. It's not an official browser feature but a pattern implemented by JavaScript libraries like React and Vue.js to improve performance.
+## How Virtual DOM works?
+The Virtual DOM (VDOM) is a lightweight, in-memory representation of Real DOM used by libraries like React to optimize UI rendering. The representation of a UI is kept in memory and synced with the "real" DOM. It's a step that happens between the render function being called and the displaying of elements on the screen. This entire process is called reconciliation.
 
-Think of it like a **blueprint**. Instead of rebuilding an entire house to change a window (which is slow), you first update the blueprint, see what changed, and then tell the construction crew to _only_ change that single window.
+1. Initial Render
+When a UI component renders for the first time, it returns JSX. React uses this structure to create a Virtual DOM tree, which is a lightweight copy of the actual DOM. This Virtual DOM is then used to build and render the Real DOM in the browser.
+2. State or Props Change
+When the component's state or props change, React creates a new Virtual DOM reflecting the updated UI. However, it doesn't immediately update the Real DOM; instead, it works in memory to prepare for an efficient update.
+3. Diffing Algorithm
+React then compares the new Virtual DOM with the previous one using a process called diffing. It determines what has changed between the two versions and identifies the minimal set of updates needed.
+4. Reconciliation
+Based on the diffing results, React decides which parts of the Real DOM should be updated. It avoids re-rendering the entire DOM and instead updates only the elements that actually changed.
+5. Efficient DOM Updates
+This entire process—working with the Virtual DOM, diffing, and selective updating—makes the UI rendering much faster and more efficient than manipulating the Real DOM directly.
 
-In web development:
-
-1. Creation: When the state of your application changes (e.g., a user clicks a button), a brand new Virtual DOM tree is created from scratch. This is very fast because it's just a collection of JavaScript objects in memory, not actual elements on the screen.
-
-2. Diffing (Comparison): The new Virtual DOM is then compared to a snapshot of the previous Virtual DOM. This comparison process, often called "diffing," is handled by a highly efficient algorithm (like React's reconciliation algorithm) that quickly identifies only the parts that have changed.
-
-3. Reconciliation (Updating): Once the differences are identified, the library updates only those specific, changed elements in the real DOM. Instead of re-rendering the entire page, it makes targeted, minimal changes, which is significantly faster and more efficient.
-
-The main benefit is **performance** 🚀. It's much faster to update a JavaScript object (the VDOM) than to constantly modify the actual webpage, making apps feel quicker and more responsive. It's a key feature of frameworks like **React** and **Vue**.
+**\----------------------------------------------------------------------------------------------------------------------------------------------------------------------**
 
 ### Why Is It Beneficial? 🧐
 
@@ -22,7 +24,7 @@ The main benefit is **performance** 🚀. It's much faster to update a JavaScrip
 
 **\----------------------------------------------------------------------------------------------------------------------------------------------------------------------**
 
-### What are the major features of React?
+## What are the major features of React?
 
 React offers a powerful set of features that have made it one of the most popular JavaScript libraries for building user interfaces:
 
@@ -55,8 +57,9 @@ Advanced Features:
 -   Suspense: A feature that lets your components "wait" for something before rendering, supporting code-splitting and data fetching with cleaner code.
 
 These features collectively make React powerful for building everything from small widgets to complex, large-scale web applications.
+**\----------------------------------------------------------------------------------------------------------------------------------------------------------------------**
 
-### What is the difference between an Element and a Component?
+## What is the difference between an Element and a Component?
 
 Element:
 
@@ -75,11 +78,15 @@ In summary:
 -   Elements are the smallest building blocks in React---objects that describe what you want to see.
 -   Components are functions or classes that return elements and encapsulate logic, structure, and behavior for parts of your UI.
 -   
-### What is state in React?
+
+**\----------------------------------------------------------------------------------------------------------------------------------------------------------------------**
+
+## What is state in React?
 
 *State* of a component is an object that holds some information that may change over the lifetime of the component. The important point is whenever the state object changes, the component re-renders. It is always recommended to make our state as simple as possible and minimize the number of stateful components.
+**\----------------------------------------------------------------------------------------------------------------------------------------------------------------------**
 
-### What are props in React?
+## What are props in React?
 
 *Props* are inputs to components. They are single values or objects containing a set of values that are passed to components on creation similar to HTML-tag attributes. Here, the data is passed down from a parent component to a child component.
 
@@ -90,7 +97,10 @@ The primary purpose of props in React is to provide following component function
 3.  Use via `this.props.reactProp` inside component's `render()` method.
 
 
-### What is the difference between state and props?
+**\----------------------------------------------------------------------------------------------------------------------------------------------------------------------**
+
+
+## What is the difference between state and props?
 In React, both state and props are plain JavaScript objects, but they serve different purposes and have distinct behaviors:
 ### State
 
@@ -117,3 +127,8 @@ In React, both state and props are plain JavaScript objects, but they serve 
     Props are commonly used to make components reusable and configurable. They allow the same component to be rendered with different data or behavior.
 -   Analogy:\
     Think of props as arguments to a function, whereas state is like variables declared inside the function.
+
+**\----------------------------------------------------------------------------------------------------------------------------------------------------------------------**
+
+## What is React Fiber?
+React Fiber is the new reconciliation engine in React, introduced in React 16. It’s a complete rewrite of React’s core algorithm(old stack-based algorithm) for rendering and updating the UI. Fiber enhances React’s ability to handle asynchronous rendering, prioritized updates(assign priority to different types of updates), and interruption(ability to pause, abort, or reuse work) of rendering work, enabling smoother and more responsive user interfaces.
