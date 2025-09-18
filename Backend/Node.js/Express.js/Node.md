@@ -1,4 +1,4 @@
-## What is module?
+1. ## What is module?
 A module is a self-contained file or a collection of files that groups together related code, such as functions, classes, and variables. It acts as a building block, allowing you to organize your code logically and make it more manageable, reusable, and shareable.
 
 * * * * *
@@ -20,3 +20,31 @@ The main goals of using modules are:
 ### How Modules Work
 A module explicitly exports the parts of its code (like functions or variables) that it wants to make available to other parts of the program. Other files can then import that functionality to use it.
 
+2. ## what is promise, async await
+A **Promise** is a JavaScript object that represents the eventual completion (or failure) of an asynchronous operation and its resulting value. It acts as a placeholder for a value that you don't have yet but will get in the future.
+
+Think of it like ordering a pizza 🍕. When you place your order, you get a receipt (the **Promise**). You don't have the pizza yet, but the receipt guarantees you'll eventually get something: either the pizza you ordered or a call saying they're out of cheese.
+
+A Promise has three states:
+
+-   **Pending**: The initial state; the operation hasn't finished yet. (Your pizza is being made).
+
+-   **Fulfilled**: The operation completed successfully. (The pizza has arrived!).
+
+-   **Rejected**: The operation failed. (They're out of cheese).
+
+You handle these outcomes using the `.then()` method for success and `.catch()` for failure.
+
+* * * * *
+
+Async/Await
+-----------
+
+**Async/await** is modern syntax built on top of Promises that lets you write asynchronous code that looks and feels synchronous. It makes code easier to read and reason about by avoiding long chains of `.then()`.
+
+-   **`async`**: You place this keyword before a function declaration to make it an `async` function. An `async` function always returns a Promise.
+
+-   **`await`**: This keyword can only be used inside an `async` function. It pauses the function's execution until the Promise it's waiting for is fulfilled or rejected.
+
+3. ## What is the purpose of the file? 
+The file is a configuration file for a Node.js project. It serves several purposes: Metadata: Contains project details like name, version, author, and description. Dependencies: Lists the packages the project depends on. Scripts: Defines custom commands for development (e.g., , ). Engines: Specifies the Node.js version the project supports.
