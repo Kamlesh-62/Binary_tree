@@ -71,7 +71,7 @@ Never trust user input. Always validate it to ensure it's in the correct format 
 
 #### **4\. Use Environment Variables for Secrets**
 
-**Never hardcode sensitive information** like API keys, database credentials, or JWT secrets in your code. Store them in environment variables. Use a `.env` file for local development with the **`dotenv`** package.
+**Never hardcode sensitive information** like API keys, database credentials, or JWT secrets in your code. Store them in environment variables. Use a `.env` file for local development with the **`dotenv`** package
 
 #### **5\. Implement Authentication and Authorization**
 
